@@ -158,6 +158,26 @@ void main() {
       }
     });
 
+    test("fromSeed() uses a custom HMAC key", () {
+      // SLIP-0010 test vector 1, master key for the "Nist256p1 seed" HMAC key.
+      // Only the HMAC key differs from BIP32 here, so the master private key
+      // and chain code must match the published values.
+      final seed = hexToBytes("000102030405060708090a0b0c0d0e0f");
+      final custom = HDPrivateKey.fromSeed(seed, key: "Nist256p1 seed");
+      expect(
+        bytesToHex(custom.privateKey.data),
+        "612091aaa12e22dd2abef664f8a01a82cae99ad7441b7ef8110424915c268bc2",
+      );
+      expect(
+        bytesToHex(custom.chaincode),
+        "beeb672fe4621673f722f38529c07392fecaa61015c80c34f29ce8b41b3cb6ea",
+      );
+      expect(
+        custom.privateKey.data,
+        isNot(equals(HDPrivateKey.fromSeed(seed).privateKey.data)),
+      );
+    });
+
     test("fromSeed() invalid seed size", () {
       for (final size in [15, 65]) {
         expect(
