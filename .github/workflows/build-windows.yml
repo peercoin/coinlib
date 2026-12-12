@@ -18,6 +18,11 @@ jobs:
     steps:
       - uses: actions/checkout@v7.0.1
 
+      # The windows-latest runner image no longer ships unzip on the Git Bash
+      # PATH, but subosito/flutter-action unpacks the Flutter SDK zip with it.
+      - name: Install unzip
+        run: choco install unzip --yes
+
       - name: Set up Flutter
         uses: subosito/flutter-action@v2.23.0
         with:
