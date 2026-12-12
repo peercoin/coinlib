@@ -80,7 +80,7 @@ class MuSigStatefulSigningSession({
       throw StateError("Already prepared signing session");
     }
 
-    // Check the number of nonces and existance of keys
+    // Check the number of nonces and existence of keys
     final otherKeys = keys.pubKeys.where((key) => key != ourPublicKey).toSet();
     if (!otherNonces.keys.toSet().containsAll(otherKeys) ||
         otherKeys.length != otherNonces.length) {
